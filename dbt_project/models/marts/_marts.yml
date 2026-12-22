@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_city
+    description: One row per city with location and population attributes.
+    columns:
+      - name: city_id
+        tests: [unique, not_null]
+
+  - name: fct_city_daily
+    description: >
+      Daily weather and air-quality metrics per city. Grain is one row per city per day.
+      Used by the HTML report and any BI tool (Looker, Metabase, Power BI).
+    columns:
+      - name: city_day_key
+        description: Surrogate key (hash of city_id and observed_date).
+        tests: [unique, not_null]
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_city')
+                field: city_id
+      - name: observed_date
+        tests: [not_null]
+      - name: aqi_category
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Good', 'Moderate', 'Unhealthy for sensitive groups', 'Unhealthy',
+                         'Very unhealthy', 'Hazardous', 'Unknown']
+      - name: data_completeness_pct
+        tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 100
