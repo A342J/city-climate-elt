@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw hourly data loaded by pipeline/load.py from the Open-Meteo APIs.
+    schema: raw
+    freshness:
+      warn_after: {count: 2, period: day}
+      error_after: {count: 7, period: day}
+    loaded_at_field: _loaded_at
+    tables:
+      - name: weather_hourly
+        description: Hourly weather observations per city.
+      - name: air_quality_hourly
+        description: Hourly air-quality observations per city.

@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_weather_hourly
+    description: Typed, de-duplicated hourly weather per city.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [city_id, observed_at]
+    columns:
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('cities')
+                field: city_id
+      - name: observed_at
+        tests: [not_null]
+      - name: temperature_c
+        tests:
+          - value_between:
+              arguments:
+                min_value: -60
+                max_value: 60
+      - name: relative_humidity_pct
+        tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 100
+
+  - name: stg_air_quality_hourly
+    description: Typed, de-duplicated hourly air quality per city.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [city_id, observed_at]
+    columns:
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('cities')
+                field: city_id
+      - name: pm2_5_ugm3
+        tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 1000
+      - name: us_aqi
+        tests:
+          - value_between:
+              arguments:
+                min_value: 0
+                max_value: 500
