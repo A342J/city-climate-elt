@@ -1,0 +1,36 @@
+name: city_climate
+version: "1.0.0"
+config-version: 2
+profile: city_climate
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  city_climate:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  city_climate:
+    +schema: reference
+    cities:
+      +column_types:
+        city_id: integer
+        latitude: double
+        longitude: double
+        population_millions: double
